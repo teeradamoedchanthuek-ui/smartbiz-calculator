@@ -1,0 +1,478 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    padding: 25px 15px;
+    color: #34495E;
+    background: linear-gradient(135deg, #EAF8FF, #F2EEFF);
+}
+
+.container {
+    width: 100%;
+    max-width: 950px;
+    margin: auto;
+}
+
+.app-header {
+    text-align: center;
+    margin-bottom: 25px;
+}
+
+.brand-icon {
+    font-size: 45px;
+    margin-bottom: 5px;
+}
+
+#appTitle {
+    color: #249BD5;
+    font-size: 34px;
+    font-weight: 800;
+}
+
+#appSubtitle {
+    color: #71849A;
+    margin-top: 5px;
+}
+
+.music-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.music-controls button {
+    width: auto;
+    margin: 0;
+    padding: 9px 16px;
+    background: #43B3EB;
+    color: white;
+}
+
+.music-controls input {
+    width: 100px;
+    accent-color: #43B3EB;
+}
+
+.page {
+    background: rgba(255,255,255,0.96);
+    border-radius: 25px;
+    padding: 30px;
+    margin: 0 auto 25px;
+    box-shadow: 0 12px 35px rgba(74, 145, 190, 0.13);
+    border: 1px solid #D9F0FC;
+    text-align: center;
+    animation: appear 0.35s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.page h2 {
+    color: #299FD8;
+    margin: 12px 0;
+}
+
+.page h3 {
+    color: #3F6E8D;
+    margin: 15px 0;
+}
+
+.page > p {
+    color: #71849A;
+    margin-bottom: 15px;
+}
+
+.mascot {
+    font-size: 70px;
+    line-height: 1.3;
+    animation: float 2.5s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.speech {
+    display: inline-block;
+    background: #EAF8FF;
+    color: #288FCA;
+    padding: 9px 17px;
+    border-radius: 18px;
+    margin: 8px 0 12px;
+    font-size: 14px;
+}
+
+input[type="text"],
+.calculator-input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1.5px solid #CDE8F7;
+    border-radius: 12px;
+    background: #FAFDFF;
+    outline: none;
+    font-size: 15px;
+    transition: 0.2s;
+}
+
+input:focus {
+    border-color: #43B3EB;
+    box-shadow: 0 0 0 3px rgba(67,179,235,0.12);
+}
+
+.name-fields {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+button {
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 700;
+    padding: 13px 20px;
+    transition: transform 0.2s, box-shadow 0.2s, opacity 0.2s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(50,140,190,0.16);
+}
+
+button:active {
+    transform: scale(0.98);
+}
+
+.primary-button {
+    display: block;
+    width: 100%;
+    color: white;
+    background: linear-gradient(135deg, #43B3EB, #319BD8);
+    margin-top: 15px;
+}
+
+.secondary-button {
+    width: 100%;
+    color: #318FC2;
+    background: #EAF7FF;
+    margin-top: 10px;
+}
+
+.home-button {
+    width: 100%;
+    color: #fff;
+    background: #829EB3;
+    margin-top: 15px;
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.menu-card {
+    min-height: 155px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    padding: 20px 12px;
+    border: 1px solid #DCEFF9;
+    background: #F7FCFF;
+    color: #39718F;
+}
+
+.menu-card span {
+    font-size: 36px;
+}
+
+.menu-card strong {
+    font-size: 16px;
+}
+
+.menu-card small {
+    font-size: 12px;
+    font-weight: 400;
+    color: #7891A4;
+}
+
+.calculator-card { background: #F0FAFF; }
+.example-card { background: #F6F2FF; }
+.quiz-card { background: #FFF7EC; }
+.result-card { background: #F0FBF5; }
+
+.calculator-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    text-align: left;
+    margin: 22px 0;
+}
+
+.input-card {
+    padding: 17px;
+    background: #F6FBFF;
+    border: 1px solid #DCEFF9;
+    border-radius: 16px;
+}
+
+.input-card label {
+    display: block;
+    color: #298FC5;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.input-card p {
+    font-size: 12px;
+    color: #8294A4;
+    min-height: 32px;
+    margin-bottom: 10px;
+}
+
+.result-panel {
+    text-align: left;
+    background: #F0FAFF;
+    border: 1px solid #CDEBFA;
+    border-radius: 17px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.result-panel h3 {
+    color: #2796CE;
+    text-align: center;
+}
+
+.result-panel p {
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 10px;
+    background: white;
+}
+
+.profit-result.profit-positive {
+    color: #16834A;
+    background: #E5F8EC;
+    font-weight: 800;
+}
+
+.profit-result.profit-negative {
+    color: #D83D4D;
+    background: #FFF0F1;
+    font-weight: 800;
+}
+
+.profit-result.profit-even {
+    color: #168DC8;
+    background: #E5F5FF;
+    font-weight: 800;
+}
+
+.advice {
+    padding: 12px;
+    margin-top: 12px;
+    border-radius: 12px;
+    background: #FFF8E8;
+    color: #8A6A2F;
+    line-height: 1.7;
+}
+
+.answer-options {
+    display: grid;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.option-button {
+    width: 100%;
+    text-align: left;
+    background: #F5FAFF;
+    color: #4E7088;
+    border: 1.5px solid #D7EAF7;
+}
+
+.option-button.selected {
+    color: #187EB5;
+    background: #E4F5FF;
+    border: 2px solid #43B3EB;
+}
+
+.progress-track {
+    height: 9px;
+    border-radius: 20px;
+    background: #E8F1F7;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #43B3EB, #8BBAF3);
+    border-radius: 20px;
+    transition: width 0.3s;
+}
+
+.message {
+    color: #D46B63;
+    min-height: 20px;
+}
+
+.example-intro,
+.example-summary,
+.step-card {
+    text-align: left;
+    padding: 18px;
+    background: #F6FBFF;
+    border: 1px solid #DCEFF9;
+    border-radius: 15px;
+    margin: 15px 0;
+}
+
+.example-intro p,
+.example-summary p {
+    margin: 9px 0;
+    line-height: 1.7;
+}
+
+.example-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.step-card h3,
+.example-summary h3,
+.example-intro h3 {
+    color: #2796CE;
+    margin: 0 0 12px;
+}
+
+.formula {
+    background: white;
+    padding: 13px;
+    border-radius: 10px;
+    line-height: 1.9;
+    color: #567185;
+    overflow-wrap: anywhere;
+}
+
+.score-comparison {
+    margin-top: 18px;
+    padding: 18px;
+    background: #F5FAFF;
+    border-radius: 15px;
+    text-align: left;
+}
+
+.score-row {
+    margin: 15px 0;
+}
+
+.score-row-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 7px;
+    font-weight: 700;
+    color: #54748A;
+}
+
+.score-track {
+    height: 18px;
+    background: #E4EDF4;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.score-bar {
+    height: 100%;
+    border-radius: 20px;
+    transition: width 0.5s;
+}
+
+.pre-bar {
+    background: #8CB9E8;
+}
+
+.post-bar {
+    background: #43B3EB;
+}
+
+.change-result {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 15px;
+    text-align: center;
+    background: #EAF8FF;
+    color: #238CC2;
+}
+
+.change-result strong {
+    display: block;
+    font-size: 28px;
+    margin: 8px 0;
+}
+
+.change-result.positive {
+    background: #E8F8EF;
+    color: #16834A;
+}
+
+.change-result.negative {
+    background: #FFF0F1;
+    color: #D83D4D;
+}
+
+footer {
+    text-align: center;
+    color: #8297A9;
+    font-size: 12px;
+    padding: 5px 0 20px;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 15px 10px;
+    }
+
+    .page {
+        padding: 20px 15px;
+        border-radius: 20px;
+    }
+
+    #appTitle {
+        font-size: 27px;
+    }
+
+    .menu-grid,
+    .calculator-form,
+    .example-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .name-fields {
+        grid-template-columns: 1fr;
+    }
+
+    .mascot {
+        font-size: 58px;
+    }
+}

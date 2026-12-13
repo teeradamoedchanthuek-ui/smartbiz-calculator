@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartBiz Calculator</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <header class="app-header">
+        <div class="brand-icon">💼</div>
+        <h1 id="appTitle">SmartBiz Calculator</h1>
+        <p id="appSubtitle">ผู้ช่วยคำนวณธุรกิจสำหรับนักเรียน</p>
+
+        <div class="music-controls">
+            <button type="button" id="musicButton" onclick="toggleMusic()">🎵 เปิดเพลง</button>
+            <label for="volumeControl">🔊</label>
+            <input id="volumeControl" type="range" min="0" max="100" value="25"
+                   oninput="changeVolume(this.value)">
+        </div>
+    </header>
+
+    <main>
+
+        <!-- หน้าเข้าสู่ระบบ -->
+        <section class="page login-box" id="loginBox">
+            <div class="mascot">🐻</div>
+            <div class="speech">สวัสดี! พร้อมเรียนรู้ธุรกิจหรือยัง?</div>
+            <h2>ยินดีต้อนรับ!</h2>
+            <p>กรอกชื่อและนามสกุลเพื่อเริ่มต้นใช้งาน</p>
+
+            <div class="name-fields">
+                <input type="text" id="firstName" placeholder="ชื่อ" autocomplete="given-name">
+                <input type="text" id="lastName" placeholder="นามสกุล" autocomplete="family-name">
+            </div>
+
+            <button class="primary-button" onclick="startApp()">เริ่มต้นใช้งาน ✨</button>
+        </section>
+
+        <!-- หน้าแบบทดสอบ -->
+        <section class="page login-box" id="quizBox" style="display:none;">
+            <div class="mascot">🐰</div>
+            <div class="speech" id="quizSpeech">ตั้งใจทำแบบทดสอบนะ!</div>
+            <h2 id="quizTitle">แบบทดสอบก่อนเรียน</h2>
+            <p id="questionNumber">ข้อที่ 1 จาก 5</p>
+
+            <div class="progress-track">
+                <div id="quizProgress" class="progress-fill"></div>
+            </div>
+
+            <h3 id="questionText"></h3>
+            <div id="answerOptions" class="answer-options"></div>
+
+            <p id="quizMessage" class="message"></p>
+
+            <button class="primary-button" id="nextButton" onclick="nextQuestion()">
+                ข้อถัดไป
+            </button>
+            <button class="secondary-button" onclick="goHome()">กลับหน้าหลัก</button>
+        </section>
+
+        <!-- หน้าหลัก -->
+        <section class="page login-box" id="homeBox" style="display:none;">
+            <div class="mascot">🐼</div>
+            <div class="speech">วันนี้เรามาเป็นนักธุรกิจกัน!</div>
+            <h2>ยินดีต้อนรับสู่ SmartBiz!</h2>
+            <p id="welcomeName">เลือกเมนูที่ต้องการใช้งานได้เลย</p>
+
+            <div class="menu-grid">
+                <button class="menu-card calculator-card" onclick="openMenu('calculator')">
+                    <span>🧮</span>
+                    <strong>คำนวณธุรกิจ</strong>
+                    <small>คำนวณต้นทุนและกำไร</small>
+                </button>
+
+                <button class="menu-card example-card" onclick="openMenu('example')">
+                    <span>📖</span>
+                    <strong>ตัวอย่างการคำนวณ</strong>
+                    <small>เรียนรู้วิธีคิดทีละขั้นตอน</small>
+                </button>
+
+                <button class="menu-card quiz-card" onclick="openMenu('quiz')">
+                    <span>📝</span>
+                    <strong>แบบทดสอบหลังเรียน</strong>
+                    <small>ทบทวนความรู้ธุรกิจ</small>
+                </button>
+
+                <button class="menu-card result-card" onclick="openMenu('result')">
+                    <span>📊</span>
+                    <strong>สรุปผลคะแนน</strong>
+                    <small>เปรียบเทียบผลการเรียนรู้</small>
+                </button>
+            </div>
+        </section>
+
+        <!-- หน้าเครื่องคำนวณ -->
+        <section class="page login-box" id="calculatorBox" style="display:none;">
+            <div class="mascot">🐸</div>
+            <div class="speech">กรอกข้อมูลแล้วให้ฉันช่วยคำนวณนะ!</div>
+            <h2>🧮 เครื่องคำนวณธุรกิจ</h2>
+            <p>กรอกข้อมูลเพื่อวิเคราะห์ธุรกิจของคุณ</p>
+
+            <div class="calculator-form">
+                <div class="input-card">
+                    <label for="fixedCost">01 · ต้นทุนคงที่</label>
+                    <p>ค่าใช้จ่ายที่ไม่เปลี่ยนตามจำนวนสินค้าที่ผลิต</p>
+                    <input class="calculator-input" type="number" id="fixedCost"
+                           placeholder="กรอกจำนวนเงิน (บาท)" min="0" step="any">
+                </div>
+
+                <div class="input-card">
+                    <label for="variableCost">02 · ต้นทุนผันแปรต่อชิ้น</label>
+                    <p>ค่าใช้จ่ายในการผลิตสินค้าต่อหนึ่งชิ้น</p>
+                    <input class="calculator-input" type="number" id="variableCost"
+                           placeholder="กรอกต้นทุนต่อชิ้น (บาท)" min="0" step="any">
+                </div>
+
+                <div class="input-card">
+                    <label for="salePrice">03 · ราคาขายต่อชิ้น</label>
+                    <p>ราคาที่กำหนดสำหรับจำหน่ายสินค้าหนึ่งชิ้น</p>
+                    <input class="calculator-input" type="number" id="salePrice"
+                           placeholder="กรอกราคาขาย (บาท)" min="0" step="any">
+                </div>
+
+                <div class="input-card">
+                    <label for="quantity">04 · จำนวนสินค้าที่ขายได้</label>
+                    <p>จำนวนสินค้าทั้งหมดที่จำหน่ายได้</p>
+                    <input class="calculator-input" type="number" id="quantity"
+                           placeholder="กรอกจำนวนสินค้า (ชิ้น)" min="0" step="1">
+                </div>
+            </div>
+
+            <button class="primary-button" onclick="calculateBusiness()">
+                คำนวณผลลัพธ์ ✨
+            </button>
+            <button class="secondary-button" onclick="clearCalculator()">
+                ล้างข้อมูล ↻
+            </button>
+
+            <div id="calculationResult" class="result-panel" style="display:none;">
+                <h3>📊 ผลการคำนวณ</h3>
+                <p id="totalCost"></p>
+                <p id="totalRevenue"></p>
+                <p id="profit" class="profit-result"></p>
+                <p id="breakEven"></p>
+                <div id="businessAdvice" class="advice"></div>
+            </div>
+
+            <button class="home-button" onclick="goHome()">⌂ กลับหน้าหลัก</button>
+        </section>
+
+        <!-- หน้าเนื้อหา ตัวอย่างและผลคะแนน -->
+        <section class="page login-box" id="contentBox" style="display:none;">
+            <div class="mascot" id="contentMascot">🦊</div>
+            <div class="speech" id="contentSpeech">มาเรียนรู้ไปด้วยกันนะ!</div>
+            <h2 id="contentTitle"></h2>
+            <div id="contentDescription"></div>
+            <button class="home-button" onclick="goHome()">⌂ กลับหน้าหลัก</button>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>💙 SmartBiz Calculator | เรียนรู้ธุรกิจอย่างสนุกสนาน</p>
+    </footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
