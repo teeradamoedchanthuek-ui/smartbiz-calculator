@@ -1,596 +1,599 @@
 
-const questions = [
+const sets = {
+  pre: [
     {
-        question: "ต้นทุนหมายถึงอะไร?",
-        answers: [
-            "เงินที่ใช้ในการผลิตสินค้า",
-            "เงินที่ได้รับจากการขาย",
-            "กำไรจากการขาย",
-            "จำนวนสินค้าที่ขายได้"
-        ],
-        correct: 0
+      q: "ข้อใดเป็นตัวอย่างของต้นทุนคงที่?",
+      a: ["ค่าเช่าร้านรายเดือน", "วัตถุดิบที่ใช้ต่อชิ้น", "ถุงบรรจุสินค้าต่อชิ้น", "ค่าจัดส่งตามจำนวนออเดอร์"],
+      c: 0,
+      w: "ค่าเช่าร้านมักไม่เปลี่ยนตามจำนวนสินค้าที่ผลิตหรือขาย"
     },
     {
-        question: "รายได้ของธุรกิจมาจากอะไร?",
-        answers: [
-            "การซื้อสินค้า",
-            "การขายสินค้า",
-            "ค่าใช้จ่าย",
-            "ต้นทุนการผลิต"
-        ],
-        correct: 1
+      q: "ต้นทุนผันแปรมีลักษณะอย่างไร?",
+      a: ["เท่ากันทุกเดือนเสมอ", "เปลี่ยนแปลงตามจำนวนสินค้าที่ผลิต", "ไม่เกี่ยวข้องกับการผลิต", "เป็นรายรับจากการขาย"],
+      c: 1,
+      w: "ต้นทุนผันแปรเพิ่มหรือลดตามจำนวนสินค้าที่ผลิต"
     },
     {
-        question: "กำไรคำนวณจากสูตรใด?",
-        answers: [
-            "ต้นทุน + รายได้",
-            "รายได้ - ต้นทุน",
-            "ต้นทุน - รายได้",
-            "ราคาขาย × ต้นทุน"
-        ],
-        correct: 1
+      q: "สูตรต้นทุนรวมคือข้อใด?",
+      a: ["ราคาขาย × จำนวนสินค้า", "รายรับรวม − ต้นทุนรวม", "ต้นทุนคงที่ + (ต้นทุนผันแปร × จำนวนสินค้า)", "ต้นทุนคงที่ ÷ ราคาขาย"],
+      c: 2,
+      w: "นำต้นทุนคงที่บวกกับต้นทุนผันแปรต่อชิ้นคูณจำนวนสินค้า"
     },
     {
-        question: "ต้นทุนคงที่หมายถึงอะไร?",
-        answers: [
-            "ต้นทุนที่เปลี่ยนตามจำนวนสินค้า",
-            "ต้นทุนที่ไม่เปลี่ยนตามจำนวนการผลิต",
-            "รายได้จากการขาย",
-            "กำไรสุทธิ"
-        ],
-        correct: 1
+      q: "รายรับรวมคำนวณได้อย่างไร?",
+      a: ["ต้นทุนคงที่ + ต้นทุนผันแปร", "ราคาขายต่อชิ้น × จำนวนสินค้าที่ขายได้", "ต้นทุนรวม − กำไร", "กำไร ÷ จำนวนสินค้า"],
+      c: 1,
+      w: "รายรับรวมเท่ากับราคาขายต่อชิ้นคูณจำนวนที่ขายได้"
     },
     {
-        question: "จุดคุ้มทุนหมายถึงอะไร?",
-        answers: [
-            "ขายสินค้าแล้วขาดทุน",
-            "ขายสินค้าแล้วได้กำไรมากที่สุด",
-            "รายได้เท่ากับต้นทุน",
-            "ไม่มีต้นทุนในการผลิต"
-        ],
-        correct: 2
+      q: "หากรายรับรวมมากกว่าต้นทุนรวม จะเกิดผลอย่างไร?",
+      a: ["ขาดทุน", "เท่าทุน", "ไม่มีรายรับ", "กำไร"],
+      c: 3,
+      w: "เมื่อรายรับมากกว่าต้นทุน ส่วนต่างคือกำไร"
     }
+  ],
+
+  post: [
+    {
+      q: "ข้อใดเป็นตัวอย่างของต้นทุนผันแปร?",
+      a: ["ค่าเช่าร้านรายเดือน", "ค่าวัตถุดิบที่ใช้ทำสินค้าแต่ละชิ้น", "ค่าประกันรายปี", "ค่าเช่าพื้นที่รายเดือน"],
+      c: 1,
+      w: "ค่าวัตถุดิบเพิ่มขึ้นเมื่อผลิตสินค้ามากขึ้น"
+    },
+    {
+      q: "ร้านค้าผลิตสินค้าเพิ่มขึ้น โดยราคาวัตถุดิบต่อชิ้นเท่าเดิม ต้นทุนผันแปรรวมจะเป็นอย่างไร?",
+      a: ["เพิ่มขึ้น", "ลดลงเสมอ", "คงที่เสมอ", "กลายเป็นต้นทุนคงที่"],
+      c: 0,
+      w: "เมื่อจำนวนสินค้าที่ผลิตเพิ่ม ต้นทุนผันแปรรวมก็เพิ่มตาม"
+    },
+    {
+      q: "ผลิตสินค้า 10 ชิ้น มีต้นทุนคงที่ 300 บาท และต้นทุนผันแปร 20 บาทต่อชิ้น ต้นทุนรวมเท่าไร?",
+      a: ["200 บาท", "320 บาท", "500 บาท", "600 บาท"],
+      c: 2,
+      w: "300 + (20 × 10) = 500 บาท"
+    },
+    {
+      q: "ขายสินค้าได้ 12 ชิ้น ราคาชิ้นละ 40 บาท รายรับรวมเท่าไร?",
+      a: ["120 บาท", "400 บาท", "480 บาท", "520 บาท"],
+      c: 2,
+      w: "40 × 12 = 480 บาท"
+    },
+    {
+      q: "ต้นทุนคงที่ 400 บาท ราคาขาย 50 บาท และต้นทุนผันแปร 30 บาทต่อชิ้น ต้องขายอย่างน้อยกี่ชิ้นจึงถึงจุดคุ้มทุน?",
+      a: ["10 ชิ้น", "15 ชิ้น", "20 ชิ้น", "25 ชิ้น"],
+      c: 2,
+      w: "400 ÷ (50 − 30) = 20 ชิ้น"
+    }
+  ]
+};
+
+const practice = [
+  {
+    q: "ต้นทุนคงที่ 200 บาท ต้นทุนผันแปร 10 บาทต่อชิ้น ผลิต 20 ชิ้น ต้นทุนรวมเท่าไร?",
+    a: 400,
+    unit: "บาท"
+  },
+  {
+    q: "ขายสินค้า 15 ชิ้น ราคาชิ้นละ 30 บาท รายรับรวมเท่าไร?",
+    a: 450,
+    unit: "บาท"
+  },
+  {
+    q: "รายรับรวม 900 บาท ต้นทุนรวม 650 บาท จะได้กำไรหรือขาดทุนเท่าไร? (ตอบเป็นจำนวนเงินบวก)",
+    a: 250,
+    unit: "บาท"
+  },
+  {
+    q: "ต้นทุนคงที่ 300 บาท ราคาขาย 50 บาท ต้นทุนผันแปร 20 บาทต่อชิ้น ต้องขายกี่ชิ้นจึงคุ้มทุน?",
+    a: 10,
+    unit: "ชิ้น"
+  },
+  {
+    q: "ต้นทุนคงที่ 500 บาท ต้นทุนผันแปร 15 บาทต่อชิ้น ขายชิ้นละ 40 บาท หากขายได้ 30 ชิ้น จะมีกำไรเท่าไร?",
+    a: 250,
+    unit: "บาท"
+  }
 ];
 
-// ------------------------------------
-// ตัวแปรระบบ
-// ------------------------------------
+let user = null;
+let mode = "pre";
+let idx = 0;
+let answers = [];
+let practiceIdx = 0;
+let practiceAnswers = [];
 
-let currentQuestion = 0;
-let score = 0;
-let selectedAnswer = null;
-let studentName = "";
-let preTestScore = null;
-let postTestScore = null;
-let quizMode = "pre";
+let records = [];
 
-// ------------------------------------
-// เปลี่ยนหน้า
-// ------------------------------------
-
-function hideAllPages() {
-    const pages = [
-        "loginBox",
-        "quizBox",
-        "homeBox",
-        "calculatorBox",
-        "contentBox"
-    ];
-
-    pages.forEach(id => {
-        document.getElementById(id).style.display = "none";
-    });
+try {
+  records = JSON.parse(localStorage.getItem("smartbizRecords") || "[]");
+  if (!Array.isArray(records)) records = [];
+} catch (error) {
+  records = [];
 }
 
-function goHome() {
-    hideAllPages();
-    document.getElementById("homeBox").style.display = "block";
+function show(id) {
+  document.querySelectorAll("main section").forEach(section => {
+    section.classList.add("hidden");
+  });
 
-    document.getElementById("welcomeName").textContent =
-        `ยินดีต้อนรับคุณ ${studentName} เลือกเมนูที่ต้องการใช้งานได้เลย`;
+  const page = document.getElementById(id);
+
+  if (page) {
+    page.classList.remove("hidden");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
 }
-
-function escapeHTML(value) {
-    return String(value).replace(/[&<>"']/g, character => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
-    })[character]);
-}
-
-// ------------------------------------
-// เริ่มต้นใช้งาน
-// ------------------------------------
 
 function startApp() {
-    const first = document.getElementById("firstName").value.trim();
-    const last = document.getElementById("lastName").value.trim();
+  const name = document.getElementById("fullName").value.trim();
+  const cls = document.getElementById("className").value.trim();
+  const num = document.getElementById("number").value.trim();
 
-    if (!first || !last) {
-        alert("กรุณากรอกชื่อและนามสกุล");
-        return;
-    }
+  if (!name || !cls || !num) {
+    alert("กรุณากรอกชื่อ-นามสกุล ชั้นเรียน และเลขที่ให้ครบ");
+    return;
+  }
 
-    studentName = `${first} ${last}`;
-    startQuiz("pre");
+  user = { name, cls, num };
+
+  localStorage.setItem("smartbizProfile", JSON.stringify(user));
+
+  show("preIntro");
 }
 
-// ------------------------------------
-// แบบทดสอบก่อนเรียนและหลังเรียน
-// ------------------------------------
+function beginQuiz(m) {
+  mode = m;
+  idx = 0;
+  answers = Array(5).fill(null);
 
-function startQuiz(mode = "pre") {
-    quizMode = mode;
-    currentQuestion = 0;
-    score = 0;
-    selectedAnswer = null;
+  document.getElementById("quizLabel").textContent =
+    m === "pre" ? "แบบทดสอบก่อนเรียน" : "แบบทดสอบหลังเรียน";
 
-    hideAllPages();
-
-    document.getElementById("quizBox").style.display = "block";
-
-    document.getElementById("quizTitle").textContent =
-        mode === "pre" ? "📝 แบบทดสอบก่อนเรียน" : "📝 แบบทดสอบหลังเรียน";
-
-    document.getElementById("quizSpeech").textContent =
-        mode === "pre" ? "มาลองวัดความรู้ก่อนเรียนกัน!" : "มาทดสอบความเข้าใจหลังเรียนกัน!";
-
-    document.getElementById("nextButton").style.display = "block";
-    document.getElementById("nextButton").textContent = "ข้อถัดไป";
-
-    showQuestion();
+  show("quiz");
+  renderQuestion();
 }
 
-function showQuestion() {
-    const q = questions[currentQuestion];
+function renderQuestion() {
+  const q = sets[mode][idx];
 
-    document.getElementById("questionNumber").textContent =
-        `ข้อที่ ${currentQuestion + 1} จาก ${questions.length}`;
+  document.getElementById("qCount").textContent =
+    `ข้อที่ ${idx + 1} / 5`;
 
-    document.getElementById("questionText").textContent = q.question;
+  document.getElementById("bar").style.width =
+    ((idx + 1) * 20) + "%";
 
-    document.getElementById("quizProgress").style.width =
-        `${((currentQuestion + 1) / questions.length) * 100}%`;
+  document.getElementById("question").textContent = q.q;
 
-    const options = document.getElementById("answerOptions");
-    options.innerHTML = "";
+  document.getElementById("choices").innerHTML = q.a.map((answer, i) => `
+    <label class="choice ${answers[idx] === i ? "selected" : ""}">
+      <input
+        type="radio"
+        name="answer"
+        value="${i}"
+        ${answers[idx] === i ? "checked" : ""}
+      >
+      ${answer}
+    </label>
+  `).join("");
 
-    selectedAnswer = null;
+  document.getElementById("prevBtn").classList.toggle("hidden", idx === 0);
 
-    q.answers.forEach((answer, index) => {
-        const button = document.createElement("button");
+  document.getElementById("nextBtn").textContent =
+    idx === 4 ? "ส่งคำตอบ ✓" : "ถัดไป ➜";
+}
 
-        button.textContent = `${index + 1}. ${answer}`;
-        button.className = "option-button";
+function saveCurrent() {
+  const selected = document.querySelector('input[name="answer"]:checked');
 
-        button.onclick = () => {
-            selectedAnswer = index;
+  if (selected) {
+    answers[idx] = Number(selected.value);
+  }
+}
 
-            document.querySelectorAll(".option-button").forEach(btn => {
-                btn.classList.remove("selected");
-            });
+function prevQuestion() {
+  saveCurrent();
 
-            button.classList.add("selected");
-        };
-
-        options.appendChild(button);
-    });
-
-    document.getElementById("quizMessage").textContent = "";
-
-    document.getElementById("nextButton").textContent =
-        currentQuestion === questions.length - 1 ? "ส่งคำตอบ ✨" : "ข้อถัดไป";
+  if (idx > 0) {
+    idx--;
+    renderQuestion();
+  }
 }
 
 function nextQuestion() {
-    if (selectedAnswer === null) {
-        alert("กรุณาเลือกคำตอบก่อน");
-        return;
-    }
+  saveCurrent();
 
-    if (selectedAnswer === questions[currentQuestion].correct) {
-        score++;
-    }
+  if (answers[idx] === null) {
+    alert("กรุณาเลือกคำตอบก่อน");
+    return;
+  }
 
-    currentQuestion++;
-
-    if (currentQuestion < questions.length) {
-        showQuestion();
-    } else {
-        showResult();
-    }
+  if (idx < 4) {
+    idx++;
+    renderQuestion();
+  } else {
+    finishQuiz();
+  }
 }
 
-function showResult() {
-    if (quizMode === "pre") {
-        preTestScore = score;
-    } else {
-        postTestScore = score;
-    }
+function finishQuiz() {
+  const qs = sets[mode];
 
-    document.getElementById("questionNumber").textContent =
-        "ทำแบบทดสอบเสร็จแล้ว 🎉";
+  const score = answers.reduce((total, answer, i) => {
+    return total + (answer === qs[i].c ? 1 : 0);
+  }, 0);
 
-    document.getElementById("questionText").textContent =
-        `คุณได้ ${score} คะแนน จาก ${questions.length} คะแนน`;
+  const key = user.name + "|" + user.cls + "|" + user.num;
 
-    document.getElementById("quizSpeech").textContent =
-        score >= 4 ? "เก่งมากเลย! 🌟" : "เยี่ยมเลย! มาฝึกฝนกันต่อ 💙";
+  let rec = records.find(item => item.key === key);
 
-    document.getElementById("answerOptions").innerHTML = `
-        <div class="result-panel">
-            <h3>สรุปคะแนน</h3>
-            <p>ชื่อผู้ทำแบบทดสอบ: ${escapeHTML(studentName)}</p>
-            <p>คะแนนที่ได้: ${score}/${questions.length} คะแนน</p>
+  if (!rec) {
+    rec = {
+      key,
+      name: user.name,
+      cls: user.cls,
+      num: user.num,
+      pre: null,
+      post: null
+    };
+
+    records.push(rec);
+  }
+
+  rec[mode] = score;
+
+  saveRecords();
+
+  document.getElementById("resultTitle").textContent =
+    mode === "pre" ? "ผลแบบทดสอบก่อนเรียน" : "ผลแบบทดสอบหลังเรียน";
+
+  document.getElementById("resultScore").textContent =
+    score + " / 5 คะแนน";
+
+  document.getElementById("resultMessage").textContent =
+    score >= 4
+      ? "ทำได้ดีมาก!"
+      : score >= 3
+        ? "ทำได้ดี ลองทบทวนข้อที่ยังไม่ถูกนะ"
+        : "ลองอ่านเฉลยและเรียนรู้ต่อได้เลย";
+
+  document.getElementById("answerReview").innerHTML =
+    qs.map((q, i) => `
+      <div class="formula">
+        <b>ข้อ ${i + 1}. ${q.q}</b>
+        <div class="answer-key">ข้อที่ถูกต้อง: ${q.a[q.c]}</div>
+        <p class="small answer-explain">💡 ${q.w}</p>
+      </div>
+    `).join("");
+
+  document.getElementById("resultContinue").textContent =
+    mode === "pre" ? "เข้าสู่เมนูการเรียนรู้" : "ดูผลเปรียบเทียบ";
+
+  show("quizResult");
+}
+
+function continueAfterQuiz() {
+  if (mode === "pre") {
+    document.getElementById("welcome").textContent =
+      `${user.name} · ${user.cls} · เลขที่ ${user.num}`;
+
+    show("menu");
+  } else {
+    renderCompare();
+  }
+}
+
+function goHome() {
+  if (user) {
+    document.getElementById("welcome").textContent =
+      `${user.name} · ${user.cls} · เลขที่ ${user.num}`;
+
+    show("menu");
+  } else {
+    show("login");
+  }
+}
+
+function renderCompare() {
+  const key = user.name + "|" + user.cls + "|" + user.num;
+  const rec = records.find(item => item.key === key);
+
+  const pre = rec?.pre;
+  const post = rec?.post;
+
+  document.getElementById("preScore").textContent =
+    (pre ?? "-") + " / 5";
+
+  document.getElementById("postScore").textContent =
+    (post ?? "-") + " / 5";
+
+  const diff =
+    pre === null || pre === undefined ||
+    post === null || post === undefined
+      ? null
+      : post - pre;
+
+  document.getElementById("scoreDiff").textContent =
+    diff === null ? "-" : (diff > 0 ? "+" : "") + diff + " คะแนน";
+
+  document.getElementById("compareText").textContent =
+    diff === null
+      ? "ยังไม่มีคะแนนครบทั้งสองแบบทดสอบ"
+      : diff > 0
+        ? "คะแนนหลังเรียนเพิ่มขึ้น แสดงว่ามีความเข้าใจเนื้อหามากขึ้น"
+        : diff === 0
+          ? "คะแนนเท่าเดิม ลองทบทวนเนื้อหาเพิ่มเติมนะ"
+          : "คะแนนหลังเรียนลดลง ลองทบทวนเนื้อหาอีกครั้งนะ";
+
+  show("compare");
+}
+
+function calculate() {
+  const ids = ["fixed", "variable", "price", "quantity"];
+
+  const values = ids.map(id =>
+    document.getElementById(id).value.trim()
+  );
+
+  if (values.some(value => value === "")) {
+    alert("กรุณากรอกข้อมูลให้ครบทุกช่อง");
+    return;
+  }
+
+  const [fixed, variable, price, quantity] = values.map(Number);
+
+  if ([fixed, variable, price, quantity].some(value =>
+    !Number.isFinite(value) || value < 0
+  )) {
+    alert("กรุณากรอกจำนวนตั้งแต่ 0 ขึ้นไป");
+    return;
+  }
+
+  if (price <= variable) {
+    alert("ราคาขายต้องมากกว่าต้นทุนผันแปรต่อชิ้น");
+    return;
+  }
+
+  const cost = fixed + variable * quantity;
+  const revenue = price * quantity;
+  const profit = revenue - cost;
+  const breakEven = Math.ceil(fixed / (price - variable));
+
+  const result = document.getElementById("calcResult");
+
+  result.classList.remove("hidden");
+
+  result.innerHTML = `
+    <div class="calc-result-card">
+      <h3 class="center">สรุปผลการคำนวณ ✨</h3>
+
+      <div class="grid2">
+        <div class="stat">
+          🧾 ต้นทุนรวม
+          <strong>${cost.toLocaleString("th-TH")} บาท</strong>
         </div>
-    `;
 
-    document.getElementById("quizProgress").style.width = "100%";
-    document.getElementById("nextButton").style.display = "none";
-    document.getElementById("quizMessage").textContent =
-        quizMode === "pre"
-            ? "แบบทดสอบก่อนเรียนเสร็จแล้ว ไปเรียนรู้กันต่อ!"
-            : "แบบทดสอบหลังเรียนเสร็จแล้ว ดูผลคะแนนได้ที่หน้าหลัก!";
+        <div class="stat">
+          💰 รายรับรวม
+          <strong>${revenue.toLocaleString("th-TH")} บาท</strong>
+        </div>
+
+        <div class="stat ${profit >= 0 ? "green" : ""}">
+          ${profit >= 0 ? "🌱 กำไร" : "🍊 ขาดทุน"}
+          <strong>${Math.abs(profit).toLocaleString("th-TH")} บาท</strong>
+        </div>
+
+        <div class="stat">
+          🎯 จุดคุ้มทุน
+          <strong>${breakEven.toLocaleString("th-TH")} ชิ้น</strong>
+        </div>
+      </div>
+
+      <div class="resultbox" style="margin-top:14px">
+        <b>💡 คำแนะนำ</b>
+        <p>
+          ${profit >= 0
+            ? `ขณะนี้มีกำไร ${profit.toLocaleString("th-TH")} บาท`
+            : `ขณะนี้ขาดทุน ${Math.abs(profit).toLocaleString("th-TH")} บาท`
+          }
+          ควรขายสินค้าอย่างน้อย ${breakEven} ชิ้นจึงจะคุ้มทุน
+          หากขายได้มากกว่านี้ก็จะเริ่มมีกำไร
+          อย่าลืมวางแผนต้นทุนและราคาขายให้เหมาะสม
+          เพื่อสร้างรายได้เสริมระหว่างเรียน 💙
+        </p>
+      </div>
+
+      <div class="actions">
+        <button class="btn secondary" onclick="clearCalc()">คำนวณใหม่</button>
+      </div>
+    </div>
+  `;
 }
 
-// ------------------------------------
-// เมนูต่าง ๆ
-// ------------------------------------
+function clearCalc() {
+  ["fixed", "variable", "price", "quantity"].forEach(id => {
+    document.getElementById(id).value = "";
+  });
 
-function openMenu(menu) {
-    if (menu === "quiz") {
-        startQuiz("post");
-        return;
-    }
-
-    hideAllPages();
-
-    if (menu === "calculator") {
-        document.getElementById("calculatorBox").style.display = "block";
-        document.getElementById("calculationResult").style.display = "none";
-        return;
-    }
-
-    document.getElementById("contentBox").style.display = "block";
-
-    const title = document.getElementById("contentTitle");
-    const description = document.getElementById("contentDescription");
-    const mascot = document.getElementById("contentMascot");
-    const speech = document.getElementById("contentSpeech");
-
-    if (menu === "example") {
-        mascot.textContent = "🦊";
-        speech.textContent = "มาดูตัวอย่างการคำนวณกัน!";
-        title.textContent = "📖 ตัวอย่างการคำนวณธุรกิจ";
-
-        description.innerHTML = `
-            <div class="example-intro">
-                <h3>ข้อมูลสำหรับตัวอย่าง</h3>
-                <p>ต้นทุนคงที่ 500 บาท</p>
-                <p>ต้นทุนผันแปรต่อชิ้น 20 บาท</p>
-                <p>ราคาขายต่อชิ้น 50 บาท</p>
-                <p>จำนวนสินค้าที่ขาย 30 ชิ้น</p>
-            </div>
-
-            <div class="example-grid">
-                <div class="step-card">
-                    <h3>ขั้นตอนที่ 1 · ต้นทุนรวม</h3>
-                    <div class="formula">
-                        ต้นทุนรวม = ต้นทุนคงที่ + (ต้นทุนผันแปร × จำนวนสินค้า)<br>
-                        = 500 + (20 × 30)<br>
-                        = <strong>1,100 บาท</strong>
-                    </div>
-                </div>
-
-                <div class="step-card">
-                    <h3>ขั้นตอนที่ 2 · รายได้รวม</h3>
-                    <div class="formula">
-                        รายได้รวม = ราคาขาย × จำนวนสินค้า<br>
-                        = 50 × 30<br>
-                        = <strong>1,500 บาท</strong>
-                    </div>
-                </div>
-
-                <div class="step-card">
-                    <h3>ขั้นตอนที่ 3 · กำไรหรือขาดทุน</h3>
-                    <div class="formula">
-                        ผลต่าง = รายได้รวม - ต้นทุนรวม<br>
-                        = 1,500 - 1,100<br>
-                        = <strong>กำไร 400 บาท</strong>
-                    </div>
-                </div>
-
-                <div class="step-card">
-                    <h3>ขั้นตอนที่ 4 · จุดคุ้มทุน</h3>
-                    <div class="formula">
-                        จุดคุ้มทุน = ต้นทุนคงที่ ÷ (ราคาขาย - ต้นทุนผันแปร)<br>
-                        = 500 ÷ (50 - 20)<br>
-                        = 16.67 หรือประมาณ <strong>17 ชิ้น</strong>
-                    </div>
-                </div>
-            </div>
-
-            <div class="example-summary">
-                <h3>🎉 สรุปผลตัวอย่าง</h3>
-                <p>ต้นทุนรวม 1,100 บาท</p>
-                <p>รายได้รวม 1,500 บาท</p>
-                <p>กำไร 400 บาท</p>
-                <p>จุดคุ้มทุน 17 ชิ้น</p>
-            </div>
-        `;
-    }
-
-    if (menu === "result") {
-        mascot.textContent = "🐻";
-        speech.textContent = "มาดูพัฒนาการของตัวเองกัน!";
-        title.textContent = "📊 ผลคะแนนและพัฒนาการ";
-
-        if (preTestScore === null || postTestScore === null) {
-            description.innerHTML = `
-                <div class="example-summary">
-                    <h3>ยังมีคะแนนไม่ครบ</h3>
-                    <p>กรุณาทำแบบทดสอบก่อนเรียนและหลังเรียนให้เสร็จก่อน</p>
-                    <p>คะแนนก่อนเรียน: ${preTestScore === null ? "-" : preTestScore + "/5"}</p>
-                    <p>คะแนนหลังเรียน: ${postTestScore === null ? "-" : postTestScore + "/5"}</p>
-                </div>
-            `;
-            return;
-        }
-
-        const difference = postTestScore - preTestScore;
-        let changeText = "";
-        let changeClass = "";
-
-        if (preTestScore === 0) {
-            changeText = "ไม่สามารถคำนวณร้อยละการเปลี่ยนแปลงได้ เนื่องจากคะแนนก่อนเรียนเป็น 0";
-        } else {
-            const percentageChange = (difference / preTestScore) * 100;
-
-            if (percentageChange > 0) {
-                changeText = `เพิ่มขึ้น ${percentageChange.toFixed(0)}%`;
-                changeClass = "positive";
-            } else if (percentageChange < 0) {
-                changeText = `ลดลง ${Math.abs(percentageChange).toFixed(0)}%`;
-                changeClass = "negative";
-            } else {
-                changeText = "คะแนนเท่าเดิม (0%)";
-            }
-        }
-
-        let summaryText = "";
-
-        if (difference > 0) {
-            summaryText = `คะแนนหลังเรียนเพิ่มขึ้น ${difference} คะแนน`;
-        } else if (difference < 0) {
-            summaryText = `คะแนนหลังเรียนลดลง ${Math.abs(difference)} คะแนน`;
-        } else {
-            summaryText = "คะแนนก่อนเรียนและหลังเรียนเท่ากัน";
-        }
-
-        description.innerHTML = `
-            <div class="example-summary">
-                <h3>ผลการเรียนรู้ของ ${escapeHTML(studentName)}</h3>
-                <p>คะแนนก่อนเรียน: <strong>${preTestScore}/5 คะแนน</strong></p>
-                <p>คะแนนหลังเรียน: <strong>${postTestScore}/5 คะแนน</strong></p>
-                <p>${summaryText}</p>
-            </div>
-
-            <div class="score-comparison">
-                <h3>📊 กราฟเปรียบเทียบคะแนน</h3>
-
-                <div class="score-row">
-                    <div class="score-row-label">
-                        <span>ก่อนเรียน</span>
-                        <span>${preTestScore}/5 คะแนน</span>
-                    </div>
-                    <div class="score-track">
-                        <div class="score-bar pre-bar"
-                             style="width:${preTestScore / 5 * 100}%"></div>
-                    </div>
-                </div>
-
-                <div class="score-row">
-                    <div class="score-row-label">
-                        <span>หลังเรียน</span>
-                        <span>${postTestScore}/5 คะแนน</span>
-                    </div>
-                    <div class="score-track">
-                        <div class="score-bar post-bar"
-                             style="width:${postTestScore / 5 * 100}%"></div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="change-result ${changeClass}">
-                <h3>ร้อยละการเปลี่ยนแปลง</h3>
-                <strong>${changeText}</strong>
-                <p>${summaryText}</p>
-            </div>
-        `;
-    }
+  document.getElementById("calcResult").classList.add("hidden");
 }
 
-// ------------------------------------
-// เครื่องคำนวณธุรกิจ
-// ------------------------------------
+function startPractice() {
+  practiceIdx = 0;
+  practiceAnswers = Array(5).fill("");
 
-function calculateBusiness() {
-    const fixedInput = document.getElementById("fixedCost").value.trim();
-    const variableInput = document.getElementById("variableCost").value.trim();
-    const priceInput = document.getElementById("salePrice").value.trim();
-    const quantityInput = document.getElementById("quantity").value.trim();
+  document.getElementById("practiceNext").onclick =
+    function () {
+      practiceMove(1);
+    };
 
-    if ([fixedInput, variableInput, priceInput, quantityInput].some(v => v === "")) {
-        alert("กรุณากรอกข้อมูลให้ครบทุกช่อง");
-        return;
-    }
-
-    const fixed = Number(fixedInput);
-    const variable = Number(variableInput);
-    const price = Number(priceInput);
-    const quantity = Number(quantityInput);
-
-    if ([fixed, variable, price, quantity].some(n => !Number.isFinite(n) || n < 0)) {
-        alert("กรุณากรอกตัวเลขที่ถูกต้องและไม่ติดลบ");
-        return;
-    }
-
-    if (!Number.isInteger(quantity)) {
-        alert("จำนวนสินค้าต้องเป็นจำนวนเต็ม");
-        return;
-    }
-
-    const totalCost = fixed + (variable * quantity);
-    const revenue = price * quantity;
-    const difference = revenue - totalCost;
-
-    const money = value =>
-        value.toLocaleString("th-TH", {
-            maximumFractionDigits: 2
-        });
-
-    document.getElementById("totalCost").textContent =
-        `ต้นทุนรวม: ${money(totalCost)} บาท`;
-
-    document.getElementById("totalRevenue").textContent =
-        `รายได้รวม: ${money(revenue)} บาท`;
-
-    const profitElement = document.getElementById("profit");
-    profitElement.className = "profit-result";
-
-    if (difference > 0) {
-        profitElement.textContent = `🎉 กำไร: ${money(difference)} บาท`;
-        profitElement.classList.add("profit-positive");
-    } else if (difference < 0) {
-        profitElement.textContent = `📉 ขาดทุน: ${money(Math.abs(difference))} บาท`;
-        profitElement.classList.add("profit-negative");
-    } else {
-        profitElement.textContent = "⚖️ เท่าทุน: 0 บาท";
-        profitElement.classList.add("profit-even");
-    }
-
-    const breakEvenElement = document.getElementById("breakEven");
-    const contribution = price - variable;
-
-    if (contribution > 0) {
-        const breakEven = Math.ceil(fixed / contribution);
-
-        breakEvenElement.textContent =
-            `จุดคุ้มทุน: ${breakEven.toLocaleString("th-TH")} ชิ้น`;
-    } else {
-        breakEvenElement.textContent =
-            "จุดคุ้มทุน: ไม่สามารถถึงจุดคุ้มทุนได้ เพราะราคาขายไม่สูงกว่าต้นทุนผันแปร";
-    }
-
-    const advice = document.getElementById("businessAdvice");
-
-    if (difference > 0) {
-        advice.textContent = "ยอดขายสูงกว่าต้นทุน ธุรกิจมีกำไร 🎉";
-    } else if (difference < 0) {
-        advice.textContent = "ต้นทุนสูงกว่ารายได้ ควรทบทวนราคาขายหรือค่าใช้จ่าย 📌";
-    } else {
-        advice.textContent = "รายได้เท่ากับต้นทุน ธุรกิจอยู่ในจุดคุ้มทุน ⚖️";
-    }
-
-    document.getElementById("calculationResult").style.display = "block";
+  renderPractice();
 }
 
-function clearCalculator() {
-    ["fixedCost", "variableCost", "salePrice", "quantity"].forEach(id => {
-        document.getElementById(id).value = "";
-    });
+function renderPractice() {
+  const q = practice[practiceIdx];
 
-    document.getElementById("calculationResult").style.display = "none";
+  document.getElementById("practiceCount").textContent =
+    `ข้อที่ ${practiceIdx + 1} / 5`;
+
+  document.getElementById("practiceQuestion").textContent = q.q;
+
+  document.getElementById("practiceAnswer").value =
+    practiceAnswers[practiceIdx];
+
+  document.getElementById("practicePrev").classList.toggle(
+    "hidden",
+    practiceIdx === 0
+  );
+
+  document.getElementById("practiceNext").textContent =
+    practiceIdx === 4 ? "ตรวจคำตอบ" : "ถัดไป";
+
+  document.getElementById("practiceResult").classList.add("hidden");
 }
 
-// ------------------------------------
-// เพลงบรรเลงต้นฉบับ สร้างด้วย Web Audio
-// ------------------------------------
+function practiceMove(direction) {
+  const input = document.getElementById("practiceAnswer");
 
-let audioContext = null;
-let masterGain = null;
-let musicTimer = null;
-let musicPlaying = false;
-let musicVolume = 0.25;
-let noteIndex = 0;
+  practiceAnswers[practiceIdx] = input.value.trim();
 
-const melody = [
-    523.25, 659.25, 783.99, 659.25,
-    587.33, 698.46, 783.99, 698.46,
-    523.25, 587.33, 659.25, 587.33,
-    493.88, 587.33, 659.25, 523.25
-];
+  if (direction < 0) {
+    practiceIdx--;
+    renderPractice();
+    return;
+  }
 
-function playNote(frequency) {
-    if (!audioContext || !masterGain || !musicPlaying) return;
+  if (practiceIdx < 4) {
+    practiceIdx++;
+    renderPractice();
+    return;
+  }
 
-    const oscillator = audioContext.createOscillator();
-    const noteGain = audioContext.createGain();
+  const score = practice.reduce((total, q, i) => {
+    return total + (Number(practiceAnswers[i]) === q.a ? 1 : 0);
+  }, 0);
 
-    oscillator.type = "sine";
-    oscillator.frequency.value = frequency;
+  const result = document.getElementById("practiceResult");
 
-    noteGain.gain.setValueAtTime(0, audioContext.currentTime);
-    noteGain.gain.linearRampToValueAtTime(0.16, audioContext.currentTime + 0.04);
-    noteGain.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.30);
+  result.classList.remove("hidden");
 
-    oscillator.connect(noteGain);
-    noteGain.connect(masterGain);
+  result.innerHTML = `
+    <h3>ผลแบบฝึกหัด: ${score} / 5 คะแนน</h3>
+    ${practice.map((q, i) => `
+      <div class="formula">
+        <b>ข้อ ${i + 1}</b>
+        <div class="answer-key">
+          ข้อที่ถูกต้อง: ${q.a} ${q.unit}
+        </div>
+        <p class="small answer-explain">
+          ${Number(practiceAnswers[i]) === q.a
+            ? "✅ ตอบถูกต้อง เก่งมาก!"
+            : "💡 ลองทบทวนวิธีคำนวณจากคำตอบที่ถูกต้องนะ"
+          }
+        </p>
+      </div>
+    `).join("")}
+  `;
 
-    oscillator.start();
-    oscillator.stop(audioContext.currentTime + 0.32);
+  document.getElementById("practiceNext").textContent =
+    "ทำแบบฝึกอีกครั้ง";
+
+  document.getElementById("practiceNext").onclick = startPractice;
 }
 
-function playNextNote() {
-    if (!musicPlaying) return;
+function esc(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  }[char]));
+}
 
-    playNote(melody[noteIndex]);
-    noteIndex = (noteIndex + 1) % melody.length;
+function renderTeacher() {
+  document.getElementById("reportRows").innerHTML =
+    records.map(record => `
+      <tr>
+        <td>${esc(record.name)}</td>
+        <td>${esc(record.cls)}</td>
+        <td>${esc(record.num)}</td>
+        <td>${record.pre ?? "-"}</td>
+        <td>${record.post ?? "-"}</td>
+      </tr>
+    `).join("") ||
+    '<tr><td colspan="5">ยังไม่มีคะแนน</td></tr>';
+}
 
-    musicTimer = setTimeout(playNextNote, 340);
+function saveRecords() {
+  localStorage.setItem("smartbizRecords", JSON.stringify(records));
+}
+
+// เพลงประกอบ: วางไฟล์เพลงชื่อ music.mp3 ไว้ในโฟลเดอร์เดียวกับ index.html
+let musicAudio = null;
+let musicOn = false;
+
+function initMusic() {
+  musicAudio = new Audio("music.mp3");
+  musicAudio.loop = true;
+  musicAudio.preload = "auto";
+  musicAudio.volume = 0.34;
+
+  const button = document.getElementById("musicToggle");
+
+  button.textContent = "🎵 เปิดเพลง";
+  button.setAttribute("aria-pressed", "false");
 }
 
 async function toggleMusic() {
-    const button = document.getElementById("musicButton");
+  const button = document.getElementById("musicToggle");
 
-    if (!musicPlaying) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  if (!musicAudio) {
+    initMusic();
+  }
 
-        if (!AudioContextClass) {
-            alert("เบราว์เซอร์นี้ไม่รองรับระบบเสียง");
-            return;
-        }
+  if (!musicOn) {
+    try {
+      await musicAudio.play();
 
-        if (!audioContext) {
-            audioContext = new AudioContextClass();
-            masterGain = audioContext.createGain();
-            masterGain.gain.value = musicVolume;
-            masterGain.connect(audioContext.destination);
-        }
-
-        await audioContext.resume();
-
-        musicPlaying = true;
-        noteIndex = 0;
-        button.textContent = "🔇 ปิดเพลง";
-        playNextNote();
-    } else {
-        musicPlaying = false;
-        clearTimeout(musicTimer);
-        button.textContent = "🎵 เปิดเพลง";
+      musicOn = true;
+      button.textContent = "🔊 ปิดเพลง";
+      button.setAttribute("aria-pressed", "true");
+    } catch (error) {
+      alert("ยังเปิดเพลงไม่ได้ กรุณาตรวจสอบไฟล์ music.mp3");
     }
+  } else {
+    musicAudio.pause();
+    musicAudio.currentTime = 0;
+
+    musicOn = false;
+    button.textContent = "🎵 เปิดเพลง";
+    button.setAttribute("aria-pressed", "false");
+  }
 }
 
-function changeVolume(value) {
-    musicVolume = Number(value) / 100;
+(function init() {
+  try {
+    const profile = JSON.parse(
+      localStorage.getItem("smartbizProfile") || "null"
+    );
 
-    if (masterGain && audioContext) {
-        masterGain.gain.setTargetAtTime(
-            musicVolume,
-            audioContext.currentTime,
-            0.05
-        );
+    if (profile) {
+      user = profile;
+
+      document.getElementById("fullName").value = profile.name || "";
+      document.getElementById("className").value = profile.cls || "";
+      document.getElementById("number").value = profile.num || "";
     }
-}
+  } catch (error) {
+    user = null;
+  }
+
+  const params = new URLSearchParams(location.search);
+
+  if (params.get("teacher") === "1") {
+    show("teacher");
+    renderTeacher();
+  }
+
+  initMusic();
+})();

@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SmartBiz Calculator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <strong>☁️ SmartBiz Calculator</strong>
+  <div class="head-actions">
+    <button class="btn secondary" id="musicToggle" onclick="toggleMusic()">🎵 เปิดเพลง</button>
+    <button class="btn secondary" onclick="goHome()">เมนู</button>
+  </div>
+</header>
+
+<main>
+
+<section id="login" class="panel center">
+  <div class="hero">☁️ 🧮</div>
+  <div class="brand">SmartBiz Calculator</div>
+  <p>ยินดีต้อนรับสู่ SmartBiz Calculator</p>
+  <p>มาเรียนรู้การคำนวณต้นทุน กำไร และจุดคุ้มทุนเพื่อวางแผนการหารายได้เสริมระหว่างเรียน</p>
+
+  <div class="formrow">
+    <label>ชื่อ-นามสกุล
+      <input id="fullName" class="field" autocomplete="name">
+    </label>
+    <label>ชั้นเรียน
+      <input id="className" class="field" placeholder="เช่น ม.5/1">
+    </label>
+    <label>เลขที่
+      <input id="number" class="field" inputmode="numeric">
+    </label>
+  </div>
+
+  <button class="btn" onclick="startApp()">เริ่มต้นใช้งาน</button>
+  <p class="notice">ข้อมูลผู้เรียนจะถูกเก็บไว้ในเบราว์เซอร์นี้</p>
+</section>
+
+<section id="preIntro" class="panel center hidden">
+  <div class="hero">📋✨</div>
+  <h1>แบบทดสอบก่อนเรียน</h1>
+  <p>ก่อนเริ่มต้นเรียนรู้ผ่าน SmartBiz Calculator ขอให้นักเรียนทำแบบทดสอบก่อนเรียน เพื่อประเมินความรู้และความเข้าใจเบื้องต้นเกี่ยวกับการคำนวณต้นทุน กำไร และจุดคุ้มทุน โดยเลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว</p>
+  <button class="btn" onclick="beginQuiz('pre')">เริ่มทำแบบทดสอบ</button>
+</section>
+
+<section id="quiz" class="panel hidden">
+  <div class="center">
+    <span class="badge" id="quizLabel">แบบทดสอบก่อนเรียน</span>
+    <p id="qCount">ข้อที่ 1 / 5</p>
+  </div>
+  <div class="progress"><div id="bar"></div></div>
+  <div id="question" class="question"></div>
+  <div id="choices"></div>
+  <div class="actions">
+    <button class="btn secondary hidden" id="prevBtn" onclick="prevQuestion()">ย้อนกลับ</button>
+    <button class="btn" id="nextBtn" onclick="nextQuestion()">ถัดไป</button>
+  </div>
+</section>
+
+<section id="quizResult" class="panel hidden">
+  <div class="center">
+    <div class="hero">🌟</div>
+    <h1 id="resultTitle">ผลแบบทดสอบ</h1>
+    <div id="resultScore" class="brand"></div>
+    <p id="resultMessage"></p>
+  </div>
+  <div id="answerReview"></div>
+  <div class="actions">
+    <button class="btn" id="resultContinue" onclick="continueAfterQuiz()">ไปต่อ</button>
+  </div>
+</section>
+
+<section id="menu" class="panel hidden">
+  <div class="center">
+    <div class="hero">☁️</div>
+    <h2 style="color:#258bcf">ยินดีต้อนรับสู่ SmartBiz Calculator ☁️</h2>
+    <p>มาเริ่มต้นเรียนรู้เรื่องต้นทุน กำไร และจุดคุ้มทุน พร้อมวางแผนธุรกิจเล็ก ๆ ไปด้วยกัน!</p>
+    <p id="welcome" class="muted"></p>
+  </div>
+
+  <div class="menu-list">
+    <button class="tile" onclick="show('example')">
+      <span class="tile-num">1</span>ตัวอย่างการคำนวณ
+    </button>
+    <button class="tile" onclick="show('calculator')">
+      <span class="tile-num">2</span>เครื่องคำนวณ
+    </button>
+    <button class="tile" onclick="show('practice');startPractice()">
+      <span class="tile-num">3</span>แบบฝึกหัด
+    </button>
+    <button class="tile" onclick="show('postIntro')">
+      <span class="tile-num">4</span>แบบทดสอบหลังเรียน
+    </button>
+  </div>
+</section>
+
+<section id="example" class="panel hidden">
+  <div class="center">
+    <div class="hero">🧑‍💼📦</div>
+    <h2>มาดูตัวอย่างการคำนวณต้นทุน กำไร และจุดคุ้มทุนกัน!</h2>
+    <p>“ก่อนลงมือคำนวณจริง เรามาลองดูตัวอย่างการคำนวณทีละขั้นตอน เพื่อให้เข้าใจวิธีคิดและสามารถนำไปวางแผนการหารายได้เสริมระหว่างเรียนได้กันเลย!”</p>
+  </div>
+
+  <div class="formula sample-data">
+    <b>🧾 ข้อมูลตัวอย่าง</b>
+    <div class="sample-lines">
+      <p><span>ต้นทุนคงที่</span><strong>1,500 บาท</strong></p>
+      <p><span>ต้นทุนผันแปร</span><strong>25 บาท/ชิ้น</strong></p>
+      <p><span>ราคาขาย</span><strong>50 บาท/ชิ้น</strong></p>
+      <p><span>จำนวนสินค้า</span><strong>100 ชิ้น</strong></p>
+    </div>
+  </div>
+
+  <div class="formula">
+    <b>🧮 ขั้นตอนที่ 1 ต้นทุนรวม</b>
+    <p>สูตร: ต้นทุนคงที่ + (ต้นทุนผันแปร × จำนวนสินค้า)</p>
+    <p>1,500 + (25 × 100) = <b>4,000 บาท</b></p>
+  </div>
+
+  <div class="formula">
+    <b>💰 ขั้นตอนที่ 2 รายรับรวม</b>
+    <p>สูตร: ราคาขาย × จำนวนสินค้า</p>
+    <p>50 × 100 = <b>5,000 บาท</b></p>
+  </div>
+
+  <div class="formula">
+    <b>🌟 ขั้นตอนที่ 3 กำไรหรือขาดทุน</b>
+    <p>สูตร: รายรับรวม − ต้นทุนรวม</p>
+    <p>5,000 − 4,000 = <b>กำไร 1,000 บาท</b></p>
+  </div>
+
+  <div class="formula">
+    <b>🎯 ขั้นตอนที่ 4 จุดคุ้มทุน</b>
+    <p>สูตร: ต้นทุนคงที่ ÷ (ราคาขาย − ต้นทุนผันแปรต่อชิ้น)</p>
+    <p>1,500 ÷ (50 − 25) = <b>60 ชิ้น</b></p>
+  </div>
+
+  <div class="resultbox">
+    <b>🎉 สรุปตัวอย่าง</b>
+    <p>ควรขายสินค้าอย่างน้อย 60 ชิ้นจึงจะคุ้มทุน หากขายได้มากกว่านี้ก็จะเริ่มมีกำไร อย่าลืมวางแผนต้นทุนและราคาขายให้เหมาะสม เพื่อสร้างรายได้เสริมระหว่างเรียน 💙</p>
+  </div>
+
+  <div class="actions">
+    <button class="btn secondary" onclick="show('menu')">กลับเมนู</button>
+  </div>
+</section>
+
+<section id="calculator" class="panel hidden">
+  <div class="center">
+    <div class="hero">🧮 💡</div>
+    <h2>เครื่องคำนวณธุรกิจ</h2>
+    <p class="muted">กรอกข้อมูลเพื่อวิเคราะห์ธุรกิจของคุณ</p>
+  </div>
+
+  <div class="grid2 calc-grid">
+    <div class="calc-card cost-fixed">
+      <label>
+        <b>🧾 ต้นทุนคงที่ (บาท)</b>
+        <p class="small muted">ค่าใช้จ่ายที่ไม่เปลี่ยนแปลงตามจำนวนสินค้าที่ผลิต</p>
+        <input class="field" id="fixed" type="number" min="0" placeholder="กรอกจำนวนเงิน">
+      </label>
+    </div>
+
+    <div class="calc-card cost-variable">
+      <label>
+        <b>📦 ต้นทุนผันแปรต่อชิ้น (บาท)</b>
+        <p class="small muted">ค่าใช้จ่ายที่เปลี่ยนแปลงตามจำนวนสินค้าที่ผลิต</p>
+        <input class="field" id="variable" type="number" min="0" placeholder="กรอกต้นทุนต่อชิ้น">
+      </label>
+    </div>
+
+    <div class="calc-card selling-price">
+      <label>
+        <b>🏷️ ราคาขายต่อชิ้น (บาท)</b>
+        <p class="small muted">ราคาที่กำหนดสำหรับจำหน่ายสินค้าหนึ่งชิ้น</p>
+        <input class="field" id="price" type="number" min="0" placeholder="กรอกราคาขาย">
+      </label>
+    </div>
+
+    <div class="calc-card selling-quantity">
+      <label>
+        <b>🛍️ จำนวนสินค้าที่ขายได้ (ชิ้น)</b>
+        <p class="small muted">จำนวนสินค้าที่ต้องการนำมาคำนวณรายรับและกำไร</p>
+        <input class="field" id="quantity" type="number" min="0" placeholder="กรอกจำนวนสินค้า">
+      </label>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn" onclick="calculate()">คำนวณผลลัพธ์ ✨</button>
+    <button class="btn secondary" onclick="clearCalc()">ล้างข้อมูล</button>
+  </div>
+  <div id="calcResult" class="hidden"></div>
+</section>
+
+<section id="practice" class="panel hidden">
+  <div class="center">
+    <div class="hero">✏️ 📘</div>
+    <h2>แบบฝึกหัด</h2>
+    <p>ลองทำโจทย์ทั้ง 5 ข้อ เพื่อฝึกคำนวณและทบทวนความเข้าใจ</p>
+    <p id="practiceCount" class="badge">ข้อที่ 1 / 5</p>
+  </div>
+  <div id="practiceQuestion" class="question"></div>
+  <input id="practiceAnswer" class="field" type="number" placeholder="กรอกคำตอบ">
+  <div class="actions">
+    <button class="btn secondary" id="practicePrev" onclick="practiceMove(-1)">ย้อนกลับ</button>
+    <button class="btn" id="practiceNext" onclick="practiceMove(1)">ถัดไป</button>
+  </div>
+  <div id="practiceResult" class="resultbox hidden"></div>
+</section>
+
+<section id="compare" class="panel hidden">
+  <div class="center">
+    <div class="hero">📊</div>
+    <h2>ผลการเรียนรู้ของคุณ</h2>
+    <p>เปรียบเทียบคะแนนก่อนเรียนและหลังเรียน</p>
+  </div>
+
+  <div class="grid2">
+    <div class="stat">
+      <span>ก่อนเรียน</span>
+      <strong id="preScore">- / 5</strong>
+    </div>
+    <div class="stat green">
+      <span>หลังเรียน</span>
+      <strong id="postScore">- / 5</strong>
+    </div>
+  </div>
+
+  <div class="resultbox center" style="margin-top:14px">
+    <span>คะแนนเปลี่ยนแปลง</span>
+    <h2 id="scoreDiff">-</h2>
+    <p id="compareText">ผลคะแนนจะแสดงเมื่อทำแบบทดสอบครบทั้งสองครั้ง</p>
+  </div>
+
+  <div class="actions">
+    <button class="btn secondary" onclick="show('menu')">กลับเมนู</button>
+  </div>
+</section>
+
+<section id="teacher" class="panel hidden">
+  <div class="hero center">📊 🧑‍🏫</div>
+  <h2>รายงานผลสำหรับครู</h2>
+  <div class="tablewrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ชื่อ-นามสกุล</th>
+          <th>ชั้น</th>
+          <th>เลขที่</th>
+          <th>ก่อนเรียน</th>
+          <th>หลังเรียน</th>
+        </tr>
+      </thead>
+      <tbody id="reportRows"></tbody>
+    </table>
+  </div>
+  <p class="notice">ข้อมูลในรุ่นทดลองนี้อยู่ในเบราว์เซอร์เครื่องนี้เท่านั้น</p>
+</section>
+
+<section id="postIntro" class="panel center hidden">
+  <div class="hero">🎓✨</div>
+  <h1>แบบทดสอบหลังเรียน</h1>
+  <p>มาทดสอบความรู้หลังจากเรียนรู้ผ่าน SmartBiz Calculator กัน! ลองทำแบบทดสอบเพื่อประเมินความเข้าใจเรื่องต้นทุน รายรับ กำไร และจุดคุ้มทุน โดยเลือกคำตอบที่ถูกต้องที่สุดเพียงข้อเดียว</p>
+  <button class="btn" onclick="beginQuiz('post')">เริ่มทำแบบทดสอบ</button>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
